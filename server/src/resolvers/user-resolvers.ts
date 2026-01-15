@@ -8,9 +8,17 @@ export const resolvers = {
   Mutation: {
     createUser: async (
       _: any,
-      { name, email }: { name: string; email: string }
+      userInput: {
+        user: {
+          firstName: string;
+          username: string;
+          email: string;
+          age?: number;
+        };
+      }
     ) => {
-      const user = new User({ name, email });
+      const { firstName, username, email, age } = userInput.user;
+      const user = new User({ firstName, username, email, age });
       return await user.save();
     },
     deleteUser: async (_: any, { id }: { id: string }) => {

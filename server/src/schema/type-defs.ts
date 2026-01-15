@@ -1,9 +1,18 @@
 export const typeDefs = `#graphql
   type User {
     id: ID!
-    name: String!
+    firstName: String!
+    username: String!
     email: String!
+    age: Int
     createdAt: String!
+  }
+
+  input UserInput {
+    firstName: String!
+    username: String!
+    email: String!
+    age: Int
   }
 
   type Query {
@@ -12,7 +21,7 @@ export const typeDefs = `#graphql
   }
 
   type Mutation {
-    createUser(name: String!, email: String!): User!
+    createUser(user: UserInput!): User!
     deleteUser(id: ID!): Boolean!
   }
 `;

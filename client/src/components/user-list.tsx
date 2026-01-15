@@ -11,6 +11,9 @@ export const UserList = () => {
 
   if (loading) return <>Loading...</>;
 
+  if (!data || data.users.length === 0)
+    return <p className="italic text-gray-700">No data</p>;
+
   return (
     <div className="flex flex-col gap-4">
       {data?.users.map((user) => (
@@ -19,10 +22,11 @@ export const UserList = () => {
           key={user.id}
         >
           <span>
-            {user.name} <p className="italic text-gray-700">({user.email})</p>
+            <p>{user.firstName}</p>
+            <p className="italic text-gray-700">{user.email}</p>
           </span>
           <button
-            className="bg-indigo-500 hover:bg-indigo-500/50 cursor-pointer rounded-sm h-8 w-32 text-white"
+            className="bg-red-700 hover:bg-red-700/50 cursor-pointer rounded-sm h-8 w-32 text-white"
             onClick={() => handleDelete(user.id)}
           >
             Delete

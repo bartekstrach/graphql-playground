@@ -1,7 +1,7 @@
 import { gql } from '@apollo/client';
 import * as Apollo from '@apollo/client';
 export type Maybe<T> = T | null;
-export type InputMaybe<T> = Maybe<T>;
+export type InputMaybe<T> = T | null | undefined;
 export type Exact<T extends { [key: string]: unknown }> = { [K in keyof T]: T[K] };
 export type MakeOptional<T, K extends keyof T> = Omit<T, K> & { [SubKey in K]?: Maybe<T[SubKey]> };
 export type MakeMaybe<T, K extends keyof T> = Omit<T, K> & { [SubKey in K]: Maybe<T[SubKey]> };
@@ -25,8 +25,7 @@ export type Mutation = {
 
 
 export type MutationCreateUserArgs = {
-  email: Scalars['String']['input'];
-  name: Scalars['String']['input'];
+  user: UserInput;
 };
 
 
@@ -47,19 +46,27 @@ export type QueryUserArgs = {
 
 export type User = {
   __typename?: 'User';
+  age: Maybe<Scalars['Int']['output']>;
   createdAt: Scalars['String']['output'];
   email: Scalars['String']['output'];
+  firstName: Scalars['String']['output'];
   id: Scalars['ID']['output'];
-  name: Scalars['String']['output'];
+  username: Scalars['String']['output'];
+};
+
+export type UserInput = {
+  age: InputMaybe<Scalars['Int']['input']>;
+  email: Scalars['String']['input'];
+  firstName: Scalars['String']['input'];
+  username: Scalars['String']['input'];
 };
 
 export type CreateUserMutationVariables = Exact<{
-  name: Scalars['String']['input'];
-  email: Scalars['String']['input'];
+  user: UserInput;
 }>;
 
 
-export type CreateUserMutation = { __typename?: 'Mutation', createUser: { __typename?: 'User', id: string, name: string, email: string } };
+export type CreateUserMutation = { __typename?: 'Mutation', createUser: { __typename?: 'User', id: string, firstName: string, username: string, email: string, age: number | null } };
 
 export type DeleteUserMutationVariables = Exact<{
   id: Scalars['ID']['input'];
@@ -71,15 +78,17 @@ export type DeleteUserMutation = { __typename?: 'Mutation', deleteUser: boolean 
 export type GetUsersQueryVariables = Exact<{ [key: string]: never; }>;
 
 
-export type GetUsersQuery = { __typename?: 'Query', users: Array<{ __typename?: 'User', id: string, name: string, email: string, createdAt: string }> };
+export type GetUsersQuery = { __typename?: 'Query', users: Array<{ __typename?: 'User', id: string, firstName: string, username: string, email: string, age: number | null, createdAt: string }> };
 
 
 export const CreateUserDocument = gql`
-    mutation CreateUser($name: String!, $email: String!) {
-  createUser(name: $name, email: $email) {
+    mutation CreateUser($user: UserInput!) {
+  createUser(user: $user) {
     id
-    name
+    firstName
+    username
     email
+    age
   }
 }
     `;
@@ -98,8 +107,7 @@ export type CreateUserMutationFn = Apollo.MutationFunction<CreateUserMutation, C
  * @example
  * const [createUserMutation, { data, loading, error }] = useCreateUserMutation({
  *   variables: {
- *      name: // value for 'name'
- *      email: // value for 'email'
+ *      user: // value for 'user'
  *   },
  * });
  */
@@ -145,8 +153,10 @@ export const GetUsersDocument = gql`
     query GetUsers {
   users {
     id
-    name
+    firstName
+    username
     email
+    age
     createdAt
   }
 }
