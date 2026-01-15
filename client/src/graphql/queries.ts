@@ -4,11 +4,20 @@ export const GET_USERS = gql`
   query GetUsers {
     users {
       id
+      email
+      firstName
+    }
+  }
+`;
+
+export const GET_USER = gql`
+  query GetUser($id: ID!) {
+    user(id: $id) {
+      id
+      age
+      email
       firstName
       username
-      email
-      age
-      createdAt
     }
   }
 `;

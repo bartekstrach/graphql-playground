@@ -1,6 +1,10 @@
 import { useGetUsersQuery, useDeleteUserMutation } from "../generated/graphql";
 
-export const UserList = () => {
+export const UserList = ({
+  setSelectedUserID,
+}: {
+  setSelectedUserID: (id: string | undefined) => void;
+}) => {
   const { data, loading, refetch } = useGetUsersQuery();
   const [deleteUser] = useDeleteUserMutation();
 
@@ -25,12 +29,20 @@ export const UserList = () => {
             <p>{user.firstName}</p>
             <p className="italic text-gray-700">{user.email}</p>
           </span>
-          <button
-            className="bg-red-700 hover:bg-red-700/50 cursor-pointer rounded-sm h-8 w-32 text-white"
-            onClick={() => handleDelete(user.id)}
-          >
-            Delete
-          </button>
+          <div className="flex gap-2">
+            <button
+              className="bg-indigo-500 hover:bg-indigo-500/50 cursor-pointer rounded-sm h-8 w-32 text-white"
+              onClick={() => setSelectedUserID(user.id)}
+            >
+              Details
+            </button>
+            <button
+              className="bg-red-700 hover:bg-red-700/50 cursor-pointer rounded-sm h-8 w-32 text-white"
+              onClick={() => handleDelete(user.id)}
+            >
+              Delete
+            </button>
+          </div>
         </div>
       ))}
     </div>
