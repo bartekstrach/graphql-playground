@@ -13,3 +13,4 @@ generates:
       avoidOptionals: true
       skipTypename: false
       apolloClientVersion: 3
+      inputMaybeValue: "T | null | undefined"
